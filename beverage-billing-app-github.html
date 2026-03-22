@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gowtham Store</title>
+<meta name="theme-color" content="#f97316">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gowtham Store">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f14;--surface:#161a23;--surface2:#1e2330;--border:#2a3040;
+  --accent:#f97316;--accent2:#fb923c;--green:#22c55e;--blue:#38bdf8;
+  --purple:#a78bfa;--red:#ef4444;--text:#f1f5f9;--muted:#64748b;
+  --font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;-webkit-font-smoothing:antialiased;padding-bottom:30px;}
+
+/* ─── TOPBAR ─────────────────────────────── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:80;}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;}
+.logo{width:32px;height:32px;background:var(--accent);border-radius:8px;display:grid;place-items:center;font-size:17px;}
+.topbar-right{display:flex;gap:6px;}
+.btn-t{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 11px;font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;}
+.btn-t:hover{border-color:var(--accent);color:var(--accent);}
+.btn-t.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;}
+.btn-t.primary:hover{background:var(--accent2);}
+
+/* ─── TABS ───────────────────────────────── */
+.tabs{display:flex;gap:0;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:80px;padding:11px 8px;font-family:var(--font);font-size:12px;font-weight:600;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .15s;text-align:center;white-space:nowrap;}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab:hover:not(.active){color:var(--text);}
+
+/* ─── PAGES ──────────────────────────────── */
+.page{display:none;padding:14px;max-width:860px;margin:0 auto;}
+.page.active{display:block;}
+
+/* ─── STAT CARDS ─────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px;}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 8px;text-align:center;}
+.sc-label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:4px;}
+.sc-val{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--accent);}
+.sc:nth-child(2) .sc-val{color:var(--blue);}
+.sc:nth-child(3) .sc-val{color:var(--green);}
+
+/* ─── FILTER BOX ─────────────────────────── */
+.fbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:16px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px;}
+.fi{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 11px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;width:100%;-webkit-appearance:none;transition:border-color .15s;}
+.fi:focus{border-color:var(--accent);}
+.fbtns{display:flex;gap:8px;}
+.btn-clr{flex:1;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:8px;font-family:var(--font);font-size:12px;cursor:pointer;}
+.btn-clr:hover{border-color:var(--accent);color:var(--accent);}
+.btn-aply{flex:2;background:var(--accent);border:none;color:#fff;border-radius:8px;padding:8px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
+
+/* ─── SECTION TITLE ──────────────────────── */
+.stitle{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.stitle::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ─── CUSTOMER CARDS (billing page) ─────── */
+.cust-grid{display:grid;gap:9px;margin-bottom:18px;}
+.cust-card-bill{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s,background .15s;}
+.cust-card-bill:hover{border-color:var(--accent);background:rgba(249,115,22,.04);}
+.cav{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-size:16px;font-weight:700;flex-shrink:0;}
+.ci{flex:1;min-width:0;}
+.cnm{font-weight:600;font-size:14px;}
+.csub{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.camt{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--green);flex-shrink:0;}
+.carrow{color:var(--muted);font-size:18px;flex-shrink:0;}
+.empty-msg{color:var(--muted);font-size:13px;padding:10px 0;}
+
+/* ─── BILLS TABLE ────────────────────────── */
+.tbl-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:18px;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:460px;}
+thead tr{background:var(--surface2);}
+th{padding:10px 11px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);white-space:nowrap;}
+td{padding:9px 11px;border-top:1px solid var(--border);vertical-align:middle;}
+tbody tr:hover{background:rgba(249,115,22,.03);}
+.chip{font-family:var(--mono);font-size:11px;color:var(--muted);}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;}
+.b-rose{background:rgba(251,113,133,.15);color:#fb7185;border:1px solid rgba(251,113,133,.25);}
+.b-badam{background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid rgba(251,191,36,.25);}
+.b-rasna{background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.25);}
+.b-lemon{background:rgba(250,204,21,.15);color:#facc15;border:1px solid rgba(250,204,21,.25);}
+.mn{font-family:var(--mono);font-size:12px;}
+.tc{color:var(--accent);font-weight:700;}
+.empty-row{text-align:center;color:var(--muted);padding:28px;font-size:13px;}
+.act{display:flex;gap:5px;}
+.ib{background:none;border:1px solid var(--border);border-radius:7px;width:27px;height:27px;display:grid;place-items:center;cursor:pointer;font-size:11px;transition:all .15s;}
+.ib.e:hover{border-color:var(--blue);background:rgba(56,189,248,.1);}
+.ib.d:hover{border-color:var(--red);background:rgba(239,68,68,.1);}
+
+/* ─── CUSTOMERS PAGE ─────────────────────── */
+.add-cust-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px;}
+.cust-page-grid{display:grid;gap:11px;margin-bottom:18px;}
+.cp-card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:15px;transition:border-color .15s;}
+.cp-card:hover{border-color:rgba(249,115,22,.4);}
+.cp-top{display:flex;align-items:center;gap:11px;margin-bottom:12px;}
+.cp-av{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:18px;font-weight:700;flex-shrink:0;}
+.cp-info{flex:1;min-width:0;}
+.cp-name{font-weight:700;font-size:15px;}
+.cp-addr{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cp-rates{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.rate-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:11px;}
+.rate-dot{width:6px;height:6px;border-radius:50%;}
+.rate-val{font-family:var(--mono);font-weight:600;color:var(--accent);}
+.cp-actions{display:flex;gap:8px;}
+.btn-map{flex:1;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:var(--blue);border-radius:8px;padding:8px 10px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;}
+.btn-map:hover{background:rgba(56,189,248,.18);}
+.btn-cedit{flex:1;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);color:var(--accent);border-radius:8px;padding:8px 10px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
+.btn-cedit:hover{background:rgba(249,115,22,.18);}
+.btn-cdel{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--red);border-radius:8px;padding:8px 12px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
+.btn-cdel:hover{background:rgba(239,68,68,.18);}
+
+/* ─── FORM FIELDS (shared) ───────────────── */
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.fg input,.fg select,.fg textarea{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 11px;color:var(--text);font-family:var(--font);font-size:14px;outline:none;-webkit-appearance:none;transition:border-color .15s;width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent);}
+.fg select option,.fg textarea{background:var(--surface);}
+.fg textarea{resize:vertical;min-height:60px;font-size:13px;}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.full{grid-column:1/-1;}
+
+/* Rate grid inside customer form */
+.rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+.rate-row{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:9px 11px;}
+.rate-prod-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.rate-prod-name{font-size:12px;font-weight:600;flex:1;}
+.rate-inp{width:64px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:6px 8px;color:var(--text);font-family:var(--mono);font-size:13px;text-align:center;outline:none;transition:border-color .15s;}
+.rate-inp:focus{border-color:var(--accent);}
+.rate-prefix{font-family:var(--mono);font-size:12px;color:var(--muted);}
+
+/* ─── OVERLAYS / SHEETS ──────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.sheet{background:var(--surface);border:1px solid var(--border);border-radius:20px 20px 0 0;padding:20px 18px 40px;width:100%;max-width:560px;max-height:93vh;overflow-y:auto;transform:translateY(60px);transition:transform .28s cubic-bezier(.32,1.2,.56,1);}
+.overlay.open .sheet{transform:translateY(0);}
+.sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.sh-title{font-size:17px;font-weight:700;}
+.btn-x{background:var(--surface2);border:1px solid var(--border);color:var(--muted);border-radius:8px;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;font-size:15px;}
+.btn-x:hover{border-color:var(--red);color:var(--red);}
+
+/* Bill form product table */
+.prod-table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+.prod-table thead th{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:0 0 8px;text-align:left;}
+.prod-table thead th:nth-child(2),.prod-table thead th:nth-child(3){text-align:center;}
+.prod-table thead th:last-child{text-align:right;}
+.prod-row td{padding:5px 0;}
+.prod-label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;}
+.prod-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.pinput{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 6px;color:var(--text);font-family:var(--mono);font-size:13px;text-align:center;outline:none;transition:border-color .15s;width:100%;}
+.pinput:focus{border-color:var(--accent);}
+.pinput.locked{border-color:rgba(249,115,22,.35);color:var(--accent2);}
+.psub{font-family:var(--mono);font-size:13px;color:var(--accent);text-align:right;}
+.divider{height:1px;background:var(--border);margin:12px 0;}
+.bill-preview{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;}
+.bp-label{font-size:12px;color:var(--muted);}
+.bp-breakdown{font-size:11px;color:var(--muted);margin-top:2px;}
+.bp-amt{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--accent);}
+.err{color:var(--red);font-size:12px;margin-bottom:10px;display:none;}
+.btn-save{width:100%;background:var(--accent);border:none;border-radius:11px;padding:13px;color:#fff;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s;}
+.btn-save:hover{background:var(--accent2);}
+.btn-save:active{transform:scale(.97);}
+
+/* History drawer */
+.hist-grand{font-family:var(--mono);font-size:13px;color:var(--green);background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:20px;padding:4px 12px;margin-bottom:16px;display:inline-block;}
+.visit-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:11px;}
+.vdate-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.vdate{font-family:var(--mono);font-size:11px;color:var(--blue);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);border-radius:6px;padding:3px 9px;}
+.vtotal{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--accent);}
+.vitems{display:flex;flex-direction:column;gap:7px;}
+.vitem{display:flex;align-items:center;justify-content:space-between;}
+.vi-l{display:flex;align-items:center;gap:7px;}
+.vi-dot{width:7px;height:7px;border-radius:50%;}
+.vi-nm{font-size:13px;font-weight:500;}
+.vi-q{font-family:var(--mono);font-size:11px;color:var(--muted);}
+.vi-amt{font-family:var(--mono);font-size:13px;}
+.vact{display:flex;gap:7px;margin-top:11px;padding-top:11px;border-top:1px solid var(--border);}
+.btn-vedit{flex:1;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:var(--blue);border-radius:8px;padding:8px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
+.btn-vdel{flex:1;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--red);border-radius:8px;padding:8px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
+.no-hist{text-align:center;color:var(--muted);padding:28px;font-size:13px;}
+
+/* ─── TOAST ──────────────────────────────── */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:9px 18px;border-radius:30px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:999;white-space:nowrap;box-shadow:0 4px 20px rgba(34,197,94,.4);}
+.toast.show{opacity:1;}
+.toast.err{background:var(--red);box-shadow:0 4px 20px rgba(239,68,68,.4);}
+
+/* ─── RESPONSIVE ─────────────────────────── */
+/* ── MOBILE FRIENDLY ── */
+@media(max-width:600px){
+  /* General */
+  body{font-size:13px;}
+  .main{padding:10px;}
+
+  /* Topbar */
+  .topbar{padding:10px 12px;}
+  .brand{font-size:14px;}
+  .brand span{display:inline;}
+  .logo{width:28px;height:28px;font-size:15px;}
+  .topbar-right{gap:5px;}
+  .btn-t{padding:7px 9px;font-size:11px;}
+  .btn-t span{display:none;}
+  .btn-t.primary span{display:inline;}
+
+  /* Tabs */
+  .tab{font-size:12px;padding:10px 6px;}
+
+  /* Stats */
+  .stats{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;}
+  .sc{padding:10px 6px;}
+  .sc-label{font-size:8px;}
+  .sc-val{font-size:15px;}
+
+  /* Filter */
+  .fbox{margin-bottom:12px;}
+  .filter-chips{gap:6px;}
+  .fi-search{font-size:13px;padding:10px 14px 10px 36px;}
+  .fi-date{font-size:13px;padding:8px 10px;}
+
+  /* Customer cards */
+  .cust-card-bill{padding:11px 12px;gap:10px;}
+  .cav{width:34px;height:34px;font-size:14px;}
+  .cnm{font-size:13px;}
+  .csub{font-size:10px;}
+  .camt{font-size:14px;}
+
+  /* Bills table - make it card style on mobile */
+  .tbl-wrap{border-radius:10px;}
+  table{min-width:0;width:100%;}
+  th{font-size:9px;padding:8px 7px;}
+  td{padding:8px 7px;font-size:12px;}
+  .badge{font-size:9px;padding:2px 6px;}
+  .mn{font-size:11px;}
+
+  /* Bill Modal */
+  .sheet{padding:18px 14px 40px;border-radius:16px 16px 0 0;}
+  .sh-title{font-size:15px;}
+  .form-2col{grid-template-columns:1fr;}
+  .full{grid-column:1;}
+  .fg input,.fg select,.fg textarea{font-size:14px;padding:11px 12px;}
+  .prod-table thead th{font-size:9px;}
+  .pinput{font-size:13px;padding:7px 5px;}
+  .psub{font-size:12px;}
+  .bp-amt{font-size:20px;}
+  .btn-save{font-size:14px;padding:13px;}
+
+  /* Customer Page */
+  .add-cust-card{padding:14px;}
+  .rate-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .rate-row{padding:8px 10px;}
+  .rate-prod-name{font-size:11px;}
+  .rate-inp{width:54px;font-size:12px;}
+  .cp-card{padding:12px;}
+  .cp-av{width:36px;height:36px;font-size:15px;}
+  .cp-name{font-size:13px;}
+  .cp-addr{font-size:10px;}
+  .cp-actions{gap:6px;}
+  .btn-map,.btn-cedit{font-size:11px;padding:7px 8px;}
+  .btn-cdel{font-size:11px;padding:7px 10px;}
+  .rate-chip{font-size:10px;padding:3px 8px;}
+
+  /* History drawer */
+  .hist-sheet{padding:18px 14px 40px;}
+  .hist-name{font-size:16px;}
+  .visit-card{padding:12px;}
+  .vi-nm{font-size:12px;}
+  .vi-q{font-size:10px;}
+  .vi-amt{font-size:12px;}
+  .btn-vedit,.btn-vdel{font-size:11px;padding:7px;}
+
+  /* Section titles */
+  .stitle{font-size:10px;}
+}
+
+/* Extra small phones */
+@media(max-width:360px){
+  .stats{gap:4px;}
+  .sc-val{font-size:13px;}
+  .sc-label{font-size:7px;}
+  .btn-t{padding:6px 7px;}
+  .rate-grid{grid-template-columns:1fr;}
+}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+/* ── MOBILE BILL CARDS (replaces table on phone) ── */
+.bill-card-mobile{display:none;}
+@media(max-width:600px){
+  .tbl-wrap table{display:none;}
+  .bill-card-mobile{display:flex;flex-direction:column;gap:9px;padding:10px;}
+  .bcm{background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:12px;}
+  .bcm-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+  .bcm-cust{font-weight:700;font-size:14px;}
+  .bcm-total{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:15px;}
+  .bcm-date{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:7px;}
+  .bcm-badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px;}
+  .bcm-actions{display:flex;gap:7px;}
+  .bcm-edit{flex:1;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:var(--blue);border-radius:8px;padding:7px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
+  .bcm-del{flex:1;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--red);border-radius:8px;padding:7px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;}
+}
+/* ─── PRINT / PDF ─────────────────────────── */
+/* Hide printSection from normal screen view */
+#printSection { display: none; }
+
+@media print {
+  /* Hide entire page UI */
+  body > *:not(#printSection) { display: none !important; }
+  #printSection {
+    display: block !important;
+    position: static;
+    background: #fff;
+    padding: 24px 28px;
+    font-family: Arial, sans-serif;
+    color: #111;
+    width: 100%;
+  }
+  .print-header { display: flex !important; align-items: center; justify-content: space-between; margin-bottom: 8px; border-bottom: 2px solid #f97316; padding-bottom: 10px; }
+  .print-header-logo { font-size: 20px; font-weight: 800; color: #f97316; }
+  .print-header-date { font-size: 11px; color: #666; }
+  .print-filter-note { font-size: 11px; color: #888; margin-bottom: 14px; }
+  .print-summary { display: flex !important; gap: 28px; margin-bottom: 16px; background: #fff8f0; border: 1px solid #fde8cc; border-radius: 8px; padding: 10px 16px; }
+  .ps-item { display: flex; flex-direction: column; gap: 2px; }
+  .ps-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #999; }
+  .ps-val { font-size: 16px; font-weight: 800; color: #f97316; }
+  .ps-val.blue { color: #0ea5e9; }
+  .ps-val.green { color: #16a34a; }
+  .print-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .print-table thead tr { background: #f97316; color: #fff; }
+  .print-table th { padding: 9px 10px; text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .print-table td { padding: 8px 10px; border-bottom: 1px solid #eee; vertical-align: middle; }
+  .print-table tbody tr:nth-child(even) td { background: #fafafa; }
+  .print-table .pt-total { font-weight: 700; color: #f97316; }
+  .print-table .pt-badge { display: inline-block; background: #f3f4f6; border-radius: 4px; padding: 2px 6px; font-size: 10px; margin: 1px 2px; color: #333; }
+  .print-grand { display: flex !important; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 2px solid #f97316; font-size: 14px; font-weight: 800; }
+  .print-grand span { color: #f97316; font-size: 18px; }
+  .print-footer { margin-top: 20px; font-size: 10px; color: #bbb; text-align: center; border-top: 1px solid #eee; padding-top: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">🥤</div>
+    <span>Gowtham Store</span>
+  </div>
+  <div class="topbar-right">
+    <button class="btn-t" onclick="exportCSV()">⬇ <span>CSV</span></button>
+    <button class="btn-t" onclick="doPrint()">🖨 <span>Print</span></button>
+    <button class="btn-t primary" id="topAddBtn" onclick="handleTopAdd()">＋ <span>New Bill</span></button>
+  </div>
+</div>
+
+<!-- ── TABS ── -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('billing',this)">📋 Billing</button>
+  <button class="tab"        onclick="showTab('customers',this)">👥 Customers</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: BILLING
+══════════════════════════════════════════ -->
+<div class="page active" id="tab-billing">
+
+  <div class="stats">
+    <div class="sc"><div class="sc-label">Revenue</div><div class="sc-val" id="sTotal">₹0</div></div>
+    <div class="sc"><div class="sc-label">Bills</div><div class="sc-val" id="sBills">0</div></div>
+    <div class="sc"><div class="sc-label">Customers</div><div class="sc-val" id="sCust">0</div></div>
+  </div>
+
+  <div class="fbox">
+    <div class="frow">
+      <input class="fi" id="fcust" type="text" placeholder="🔍 Customer" oninput="renderBilling()" list="custDL">
+      <input class="fi" id="fdate" type="date" onchange="renderBilling()">
+    </div>
+    <div class="fbtns">
+      <button class="btn-clr" onclick="clearF()">✕ Clear</button>
+      <button class="btn-aply" onclick="renderBilling()">Apply</button>
+    </div>
+  </div>
+
+  <div class="stitle">Customers <span style="color:var(--accent);font-size:10px;margin-left:4px">tap to view history</span></div>
+  <div class="cust-grid" id="custGrid"><p class="empty-msg">No bills yet.</p></div>
+
+  <div class="stitle">All Bills</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th></th></tr></thead>
+      <tbody id="billsBody"><tr><td colspan="5" class="empty-row">No bills yet</td></tr></tbody>
+    </table>
+    <div class="bill-card-mobile" id="billCardsMobile"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: CUSTOMERS
+══════════════════════════════════════════ -->
+<div class="page" id="tab-customers">
+
+  <!-- Add / Edit customer form -->
+  <div class="add-cust-card">
+    <div class="sh-head" style="margin-bottom:14px">
+      <div class="sh-title" id="custFormTitle">Add New Customer</div>
+      <button class="btn-t" style="font-size:11px" onclick="cancelCustEdit()">Cancel</button>
+    </div>
+    <input type="hidden" id="cfId">
+
+    <div class="form-2col" style="margin-bottom:11px">
+      <div class="fg full">
+        <label>Shop / Customer Name *</label>
+        <input type="text" id="cfName" placeholder="e.g. Deva Tea Stall">
+      </div>
+      <div class="fg full">
+        <label>Address / Location</label>
+        <textarea id="cfAddr" rows="2" placeholder="e.g. 12, Anna Nagar, Chennai - 600040"></textarea>
+      </div>
+      <div class="fg">
+        <label>Phone (optional)</label>
+        <input type="tel" id="cfPhone" placeholder="98xxxxxxxx">
+      </div>
+      <div class="fg">
+        <label>Notes (optional)</label>
+        <input type="text" id="cfNotes" placeholder="Morning route, etc.">
+      </div>
+    </div>
+
+    <!-- Fixed Rates -->
+    <div class="stitle" style="margin-top:4px">Fixed Rates (₹ per item)</div>
+    <div class="rate-grid" id="rateGrid"></div>
+
+    <div class="err" id="custErr">Customer name is required.</div>
+    <button class="btn-save" style="margin-top:14px" onclick="saveCustomer()">💾 Save Customer</button>
+  </div>
+
+  <!-- Saved Customers List -->
+  <div class="stitle">Saved Customers</div>
+  <div class="cust-page-grid" id="custPageGrid">
+    <p class="empty-msg">No customers added yet. Add one above.</p>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     BILL MODAL
+══════════════════════════════════════════ -->
+<div class="overlay" id="billModal" onclick="if(event.target===this)closeBillModal()">
+  <div class="sheet">
+    <div class="sh-head">
+      <div class="sh-title" id="billModalTitle">New Bill</div>
+      <button class="btn-x" onclick="closeBillModal()">✕</button>
+    </div>
+
+    <!-- Customer selector + date -->
+    <div class="form-2col" style="margin-bottom:15px">
+      <div class="fg">
+        <label>Customer *</label>
+        <input type="text" id="bCust" placeholder="Select or type" list="custDL"
+               oninput="onBillCustChange()" onchange="onBillCustChange()">
+        <datalist id="custDL"></datalist>
+      </div>
+      <div class="fg">
+        <label>Date</label>
+        <input type="date" id="bDate">
+      </div>
+    </div>
+
+    <!-- Rate lock notice -->
+    <div id="rateLockNotice" style="display:none;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);border-radius:9px;padding:9px 12px;font-size:12px;color:var(--accent2);margin-bottom:12px;">
+      🔒 Rates pre-filled from this customer's fixed prices. You can still edit them.
+    </div>
+
+    <!-- Products -->
+    <table class="prod-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Product</th>
+          <th style="width:22%;text-align:center">Price ₹</th>
+          <th style="width:20%;text-align:center">Qty</th>
+          <th style="width:20%;text-align:right">Amt</th>
+        </tr>
+      </thead>
+      <tbody id="prodRows"></tbody>
+    </table>
+    <div class="divider"></div>
+
+    <div class="bill-preview">
+      <div>
+        <div class="bp-label">Bill Total</div>
+        <div class="bp-breakdown" id="bBreakdown">—</div>
+      </div>
+      <div class="bp-amt" id="bTotal">₹0</div>
+    </div>
+
+    <div class="err" id="billErr">Enter customer name and at least one product.</div>
+    <button class="btn-save" onclick="saveBill()">💾 Save Bill</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CUSTOMER HISTORY DRAWER
+══════════════════════════════════════════ -->
+<div class="overlay" id="histModal" onclick="if(event.target===this)closeHist()">
+  <div class="sheet">
+    <div class="sh-head">
+      <div class="sh-title" id="histName">—</div>
+      <button class="btn-x" onclick="closeHist()">✕</button>
+    </div>
+    <div id="histAddr" style="font-size:12px;color:var(--muted);margin-bottom:6px;"></div>
+    <div id="histGrandBadge" class="hist-grand">Total: ₹0</div>
+    <div id="histBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script type="module">
+// ══════════════════════════════════════════
+//  FIREBASE SETUP
+// ══════════════════════════════════════════
+import { initializeApp }       from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot }
+                                from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ── PASTE YOUR FIREBASE CONFIG HERE ──────────────────
+// Get this from: Firebase Console → Project Settings → Your Apps → Config
+const firebaseConfig = {
+  apiKey:            "YOUR_API_KEY",
+  authDomain:        "YOUR_AUTH_DOMAIN",
+  projectId:         "YOUR_PROJECT_ID",
+  storageBucket:     "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId:             "YOUR_APP_ID"
+};
+// ─────────────────────────────────────────────────────
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+// ══════════════════════════════════════════
+//  CONSTANTS & STATE
+// ══════════════════════════════════════════
+const PRODUCTS = [
+  { name:'Rose Milk',   dot:'#fb7185' },
+  { name:'Badam Milk',  dot:'#fbbf24' },
+  { name:'Rasna',       dot:'#34d399' },
+  { name:'Lemon Juice', dot:'#facc15' },
+];
+const AV_COLORS = ['#f97316','#38bdf8','#a78bfa','#22c55e','#f43f5e','#fb923c','#84cc16','#e879f9'];
+
+let bills     = [];
+let customers = [];
+let editBillId = null;
+let editCustId = null;
+
+// ══════════════════════════════════════════
+//  FIREBASE REALTIME LISTENERS
+// ══════════════════════════════════════════
+onSnapshot(collection(db,'bills'), snap => {
+  bills = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  renderBilling();
+});
+
+onSnapshot(collection(db,'customers'), snap => {
+  customers = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  renderCustomerPage();
+  refreshDatalist();
+});
+
+// ══════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════
+function today(){ return new Date().toISOString().split('T')[0]; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmtDate(d){
+  const [y,m,day]=d.split('-');
+  return `${parseInt(day)} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]} ${y}`;
+}
+function prodCls(p){ return {'Rose Milk':'b-rose','Badam Milk':'b-badam','Rasna':'b-rasna','Lemon Juice':'b-lemon'}[p]||''; }
+function getCust(name){ return customers.find(c=>c.name.toLowerCase()===name.toLowerCase()); }
+function showToast(msg,isErr=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show'+(isErr?' err':'');
+  setTimeout(()=>t.className='toast',2800);
+}
+
+// ══════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════
+function showTab(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  const topBtn=document.getElementById('topAddBtn');
+  if(name==='customers'){
+    topBtn.innerHTML='＋ <span>Add Customer</span>';
+    topBtn.onclick=()=>{ cancelCustEdit(); document.getElementById('cfName').focus(); };
+  } else {
+    topBtn.innerHTML='＋ <span>New Bill</span>';
+    topBtn.onclick=()=>openBillModal();
+  }
+}
+function handleTopAdd(){ openBillModal(); }
+
+// ── INIT ──
+document.getElementById('bDate').value = today();
+buildRateGrid(null);
+
+// ══════════════════════════════════════════
+//  CUSTOMER MANAGEMENT
+// ══════════════════════════════════════════
+function buildRateGrid(rates){
+  document.getElementById('rateGrid').innerHTML = PRODUCTS.map(p=>`
+    <div class="rate-row">
+      <div class="rate-prod-dot" style="background:${p.dot}"></div>
+      <div class="rate-prod-name">${p.name}</div>
+      <span class="rate-prefix">₹</span>
+      <input class="rate-inp" type="number" min="0" step="0.5"
+             id="cr_${p.name.replace(/\s/g,'_')}"
+             placeholder="—"
+             value="${rates && rates[p.name] ? rates[p.name] : ''}">
+    </div>`).join('');
+}
+
+async function saveCustomer(){
+  const name  = document.getElementById('cfName').value.trim();
+  const addr  = document.getElementById('cfAddr').value.trim();
+  const phone = document.getElementById('cfPhone').value.trim();
+  const notes = document.getElementById('cfNotes').value.trim();
+  const errEl = document.getElementById('custErr');
+
+  if(!name){ errEl.textContent='Customer name is required.'; errEl.style.display='block'; return; }
+  errEl.style.display='none';
+
+  const rates={};
+  PRODUCTS.forEach(p=>{
+    const v=parseFloat(document.getElementById('cr_'+p.name.replace(/\s/g,'_'))?.value);
+    if(v>0) rates[p.name]=v;
+  });
+
+  try {
+    if(editCustId){
+      const existing=customers.find(c=>c.id===editCustId);
+      await setDoc(doc(db,'customers',editCustId), {...existing, name,addr,phone,notes,rates, id:editCustId});
+      showToast('Customer updated ✓');
+    } else {
+      if(customers.some(c=>c.name.toLowerCase()===name.toLowerCase())){
+        errEl.textContent='Customer already exists.'; errEl.style.display='block'; return;
+      }
+      const id='c_'+Date.now();
+      await setDoc(doc(db,'customers',id), {id,name,addr,phone,notes,rates,createdAt:Date.now()});
+      showToast('Customer saved ✓');
+    }
+    cancelCustEdit();
+  } catch(e){
+    showToast('Error: '+e.message, true);
+    console.error(e);
+  }
+}
+
+function editCustomer(id){
+  const c=customers.find(x=>x.id===id);
+  if(!c) return;
+  editCustId=id;
+  document.getElementById('cfId').value    =id;
+  document.getElementById('cfName').value  =c.name;
+  document.getElementById('cfAddr').value  =c.addr||'';
+  document.getElementById('cfPhone').value =c.phone||'';
+  document.getElementById('cfNotes').value =c.notes||'';
+  document.getElementById('custFormTitle').textContent='Edit Customer';
+  buildRateGrid(c.rates||{});
+  document.getElementById('cfName').scrollIntoView({behavior:'smooth'});
+}
+
+async function deleteCustomer(id){
+  const c=customers.find(x=>x.id===id);
+  if(!c||!confirm(`Delete "${c.name}"?`)) return;
+  await deleteDoc(doc(db,'customers',id));
+  showToast('Customer deleted');
+}
+
+function cancelCustEdit(){
+  editCustId=null;
+  document.getElementById('custFormTitle').textContent='Add New Customer';
+  ['cfId','cfName','cfAddr','cfPhone','cfNotes'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('custErr').style.display='none';
+  buildRateGrid(null);
+}
+
+function openMaps(addr){
+  window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr),'_blank');
+}
+
+function renderCustomerPage(){
+  const el=document.getElementById('custPageGrid');
+  if(!customers.length){ el.innerHTML='<p class="empty-msg">No customers added yet. Add one above.</p>'; return; }
+  el.innerHTML=customers.map((c,i)=>{
+    const rateChips=PRODUCTS.filter(p=>c.rates&&c.rates[p.name]).map(p=>`
+      <div class="rate-chip">
+        <div class="rate-dot" style="background:${p.dot}"></div>
+        <span>${p.name.split(' ')[0]}</span>
+        <span class="rate-val">₹${c.rates[p.name]}</span>
+      </div>`).join('');
+    const hasAddr=c.addr&&c.addr.trim();
+    return `<div class="cp-card">
+      <div class="cp-top">
+        <div class="cp-av" style="background:${AV_COLORS[i%AV_COLORS.length]}">${c.name.charAt(0).toUpperCase()}</div>
+        <div class="cp-info">
+          <div class="cp-name">${esc(c.name)}</div>
+          ${hasAddr?`<div class="cp-addr">📍 ${esc(c.addr)}</div>`:'<div class="cp-addr" style="color:var(--border)">No address</div>'}
+          ${c.phone?`<div class="cp-addr">📞 ${esc(c.phone)}</div>`:''}
+        </div>
+      </div>
+      ${rateChips?`<div class="cp-rates">${rateChips}</div>`:'<div style="font-size:11px;color:var(--muted);margin-bottom:10px">No fixed rates set</div>'}
+      <div class="cp-actions">
+        ${hasAddr?`<button class="btn-map" onclick="openMaps('${esc(c.addr)}')">🗺 Directions</button>`
+                 :`<button class="btn-map" style="opacity:.4;cursor:not-allowed" disabled>🗺 No Address</button>`}
+        <button class="btn-cedit" onclick="editCustomer('${c.id}')">✏️ Edit</button>
+        <button class="btn-cdel"  onclick="deleteCustomer('${c.id}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+//  BILL MODAL
+// ══════════════════════════════════════════
+function openBillModal(billId){
+  editBillId=billId||null;
+  document.getElementById('billModalTitle').textContent=editBillId?'Edit Bill':'New Bill';
+  document.getElementById('billErr').style.display='none';
+  if(editBillId){
+    const b=bills.find(x=>x.id===editBillId);
+    document.getElementById('bCust').value=b.customer;
+    document.getElementById('bDate').value=b.date;
+    buildProdRows(b.customer,b.items);
+  } else {
+    document.getElementById('bCust').value='';
+    document.getElementById('bDate').value=today();
+    buildProdRows('',null);
+  }
+  updateBillTotal();
+  document.getElementById('billModal').classList.add('open');
+}
+function closeBillModal(){
+  document.getElementById('billModal').classList.remove('open');
+  editBillId=null;
+}
+function onBillCustChange(){
+  buildProdRows(document.getElementById('bCust').value.trim(), editBillId?bills.find(x=>x.id===editBillId)?.items:null);
+  updateBillTotal();
+}
+
+function buildProdRows(custName,existingItems){
+  const cust=getCust(custName);
+  const hasFixed=cust&&cust.rates&&Object.keys(cust.rates).length>0;
+  document.getElementById('rateLockNotice').style.display=hasFixed?'block':'none';
+  document.getElementById('prodRows').innerHTML=PRODUCTS.map((p,i)=>{
+    const item=existingItems?existingItems.find(x=>x.product===p.name):null;
+    let price='', locked=false;
+    if(item){ price=item.price; }
+    else if(cust&&cust.rates&&cust.rates[p.name]){ price=cust.rates[p.name]; locked=true; }
+    else { price=getLastUsedPrice(p.name,custName)||''; }
+    const qty=item?item.qty:'';
+    return `<tr class="prod-row">
+      <td><div class="prod-label"><div class="prod-dot" style="background:${p.dot}"></div>${p.name}</div></td>
+      <td style="text-align:center;padding:5px 4px">
+        <input class="pinput${locked?' locked':''}" type="number" min="0" step="0.5"
+               value="${price}" placeholder="₹" id="pp_${i}" oninput="updateBillTotal()">
+      </td>
+      <td style="text-align:center;padding:5px 4px">
+        <input class="pinput" type="number" min="0" step="1"
+               value="${qty}" placeholder="0" id="pq_${i}" oninput="updateBillTotal()">
+      </td>
+      <td class="psub" id="ps_${i}">—</td>
+    </tr>`;
+  }).join('');
+  updateBillTotal();
+}
+
+function getLastUsedPrice(productName,custName){
+  const search=custName?bills.filter(b=>b.customer.toLowerCase()===custName.toLowerCase()):bills;
+  for(const b of search.slice().sort((a,z)=>z.createdAt-a.createdAt)){
+    const it=b.items&&b.items.find(x=>x.product===productName);
+    if(it) return it.price;
+  }
+  return '';
+}
+
+function updateBillTotal(){
+  let total=0; const parts=[];
+  PRODUCTS.forEach((p,i)=>{
+    const price=parseFloat(document.getElementById('pp_'+i)?.value)||0;
+    const qty=parseInt(document.getElementById('pq_'+i)?.value)||0;
+    const sub=price*qty;
+    const el=document.getElementById('ps_'+i);
+    if(el) el.textContent=(price&&qty)?'₹'+sub.toLocaleString('en-IN'):'—';
+    if(sub>0){ total+=sub; parts.push(`${p.name.split(' ')[0]} ×${qty}`); }
+  });
+  document.getElementById('bTotal').textContent='₹'+total.toLocaleString('en-IN');
+  document.getElementById('bBreakdown').textContent=parts.length?parts.join(' + '):'—';
+}
+
+async function saveBill(){
+  const customer=document.getElementById('bCust').value.trim();
+  const date=document.getElementById('bDate').value;
+  const errEl=document.getElementById('billErr');
+  const items=[];
+  PRODUCTS.forEach((p,i)=>{
+    const price=parseFloat(document.getElementById('pp_'+i)?.value);
+    const qty=parseInt(document.getElementById('pq_'+i)?.value);
+    if(qty>0&&price>0) items.push({product:p.name,price,qty,subtotal:parseFloat((price*qty).toFixed(2))});
+  });
+  if(!customer||!date||!items.length){ errEl.style.display='block'; return; }
+  errEl.style.display='none';
+  const total=parseFloat(items.reduce((s,it)=>s+it.subtotal,0).toFixed(2));
+  try {
+    if(editBillId){
+      const existing=bills.find(b=>b.id===editBillId);
+      await setDoc(doc(db,'bills',editBillId),{...existing,customer,date,items,total,id:editBillId});
+      showToast('Bill updated ✓');
+    } else {
+      const id='b_'+Date.now();
+      await setDoc(doc(db,'bills',id),{id,customer,date,items,total,createdAt:Date.now()});
+      showToast('Bill saved — ₹'+total.toLocaleString('en-IN'));
+    }
+    closeBillModal();
+  } catch(e){
+    showToast('Error: '+e.message,true);
+    console.error(e);
+  }
+}
+
+async function deleteBill(id){
+  if(!confirm('Delete this bill?')) return;
+  await deleteDoc(doc(db,'bills',id));
+  showToast('Bill deleted');
+}
+
+// ══════════════════════════════════════════
+//  BILLING PAGE RENDER
+// ══════════════════════════════════════════
+function getFiltered(){
+  const fc=(document.getElementById('fcust').value||'').trim().toLowerCase();
+  const fd=document.getElementById('fdate').value||'';
+  return bills.filter(b=>{
+    if(fc&&!b.customer.toLowerCase().includes(fc)) return false;
+    if(fd&&b.date!==fd) return false;
+    return true;
+  });
+}
+function clearF(field){
+  if(!field||field==='cust') document.getElementById('fcust').value='';
+  if(!field||field==='date') document.getElementById('fdate').value='';
+  renderBilling(); updateFilterChips();
+}
+function updateFilterChips(){
+  const fc=document.getElementById('fcust').value.trim();
+  const fd=document.getElementById('fdate').value;
+  const el=document.getElementById('activeFilters');
+  let chips='';
+  if(fc) chips+=`<div class="af-chip">👤 ${esc(fc)}<button onclick="clearF('cust')" title="Remove">×</button></div>`;
+  if(fd) chips+=`<div class="af-chip">📅 ${fmtDate(fd)}<button onclick="clearF('date')" title="Remove">×</button></div>`;
+  el.innerHTML=chips;
+}
+function renderBilling(){
+  const data=getFiltered();
+  const rev=data.reduce((s,b)=>s+b.total,0);
+  document.getElementById('sTotal').textContent='₹'+rev.toLocaleString('en-IN');
+  document.getElementById('sBills').textContent=data.length;
+  document.getElementById('sCust').textContent=new Set(data.map(b=>b.customer)).size;
+  renderCustGrid(data); renderBillsTable(data); refreshDatalist();
+}
+function renderCustGrid(data){
+  const map={};
+  data.forEach(b=>{ if(!map[b.customer]) map[b.customer]={total:0,count:0}; map[b.customer].total+=b.total; map[b.customer].count++; });
+  const el=document.getElementById('custGrid');
+  const sorted=Object.entries(map).sort((a,z)=>z[1].total-a[1].total);
+  if(!sorted.length){ el.innerHTML='<p class="empty-msg">No bills yet. Tap ＋ New Bill to start.</p>'; return; }
+  el.innerHTML=sorted.map(([name,d],i)=>{
+    const c=getCust(name);
+    const sub=c?.addr?`📍 ${esc(c.addr)}`:`${d.count} bill${d.count>1?'s':''}`;
+    return `<div class="cust-card-bill" onclick="openHist('${esc(name)}')">
+      <div class="cav" style="background:${AV_COLORS[i%AV_COLORS.length]}">${name.charAt(0).toUpperCase()}</div>
+      <div class="ci"><div class="cnm">${esc(name)}</div><div class="csub">${sub}</div></div>
+      <div class="camt">₹${d.total.toLocaleString('en-IN')}</div>
+      <div class="carrow">›</div>
+    </div>`;
+  }).join('');
+}
+function renderBillsTable(data){
+  const tbody=document.getElementById('billsBody');
+  const mobileDiv=document.getElementById('billCardsMobile');
+  const sorted=[...data].sort((a,z)=>z.date.localeCompare(a.date));
+
+  if(!data.length){
+    tbody.innerHTML='<tr><td colspan="5" class="empty-row">No bills found</td></tr>';
+    if(mobileDiv) mobileDiv.innerHTML='<p style="color:var(--muted);font-size:13px;padding:10px">No bills found</p>';
+    return;
+  }
+
+  // Desktop table
+  tbody.innerHTML=sorted.map(b=>{
+    const badges=b.items.map(it=>`<span class="badge ${prodCls(it.product)}">${it.product.split(' ')[0]} ×${it.qty}</span>`).join(' ');
+    return `<tr>
+      <td><span class="chip">${fmtDate(b.date)}</span></td>
+      <td style="font-weight:600;font-size:13px">${esc(b.customer)}</td>
+      <td><div style="display:flex;flex-wrap:wrap;gap:4px">${badges}</div></td>
+      <td class="mn tc">₹${b.total.toLocaleString('en-IN')}</td>
+      <td><div class="act">
+        <button class="ib e" onclick="openBillModal('${b.id}')">✏️</button>
+        <button class="ib d" onclick="deleteBill('${b.id}')">🗑️</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  // Mobile cards
+  if(mobileDiv){
+    mobileDiv.innerHTML=sorted.map(b=>{
+      const badges=b.items.map(it=>`<span class="badge ${prodCls(it.product)}">${it.product.split(' ')[0]} ×${it.qty}</span>`).join(' ');
+      return `<div class="bcm">
+        <div class="bcm-top">
+          <div class="bcm-cust">${esc(b.customer)}</div>
+          <div class="bcm-total">₹${b.total.toLocaleString('en-IN')}</div>
+        </div>
+        <div class="bcm-date">📅 ${fmtDate(b.date)}</div>
+        <div class="bcm-badges">${badges}</div>
+        <div class="bcm-actions">
+          <button class="bcm-edit" onclick="openBillModal('${b.id}')">✏️ Edit</button>
+          <button class="bcm-del" onclick="deleteBill('${b.id}')">🗑 Delete</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+function refreshDatalist(){
+  const names=[...new Set([...customers.map(c=>c.name),...bills.map(b=>b.customer)])];
+  document.getElementById('custDL').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+}
+
+// ══════════════════════════════════════════
+//  HISTORY DRAWER
+// ══════════════════════════════════════════
+function openHist(custName){
+  const custBills=bills.filter(b=>b.customer===custName).sort((a,z)=>z.date.localeCompare(a.date));
+  const grand=custBills.reduce((s,b)=>s+b.total,0);
+  const c=getCust(custName);
+  document.getElementById('histName').textContent=custName;
+  document.getElementById('histAddr').innerHTML=(c?.addr)?`<span style="cursor:pointer;color:var(--blue)" onclick="openMaps('${esc(c.addr)}')">📍 ${esc(c.addr)} — <u>Get Directions</u></span>`:'';
+  document.getElementById('histGrandBadge').textContent=`Total Spent: ₹${grand.toLocaleString('en-IN')} · ${custBills.length} bill${custBills.length!==1?'s':''}`;
+  if(!custBills.length){
+    document.getElementById('histBody').innerHTML='<div class="no-hist">No purchase history.</div>';
+  } else {
+    document.getElementById('histBody').innerHTML=custBills.map(b=>`
+      <div class="visit-card">
+        <div class="vdate-row">
+          <span class="vdate">📅 ${fmtDate(b.date)}</span>
+          <span class="vtotal">₹${b.total.toLocaleString('en-IN')}</span>
+        </div>
+        <div class="vitems">
+          ${b.items.map(it=>{ const p=PRODUCTS.find(x=>x.name===it.product)||{dot:'#888'};
+            return `<div class="vitem">
+              <div class="vi-l"><div class="vi-dot" style="background:${p.dot}"></div>
+              <span class="vi-nm">${it.product}</span>
+              <span class="vi-q">×${it.qty} @ ₹${it.price}</span></div>
+              <div class="vi-amt">₹${it.subtotal.toLocaleString('en-IN')}</div>
+            </div>`; }).join('')}
+        </div>
+        <div class="vact">
+          <button class="btn-vedit" onclick="closeHist();openBillModal('${b.id}')">✏️ Edit</button>
+          <button class="btn-vdel" onclick="delFromHist('${b.id}','${esc(custName)}')">🗑 Delete</button>
+        </div>
+      </div>`).join('');
+  }
+  document.getElementById('histModal').classList.add('open');
+}
+function closeHist(){ document.getElementById('histModal').classList.remove('open'); }
+async function delFromHist(id,custName){
+  if(!confirm('Delete this bill?')) return;
+  await deleteDoc(doc(db,'bills',id));
+  showToast('Bill deleted');
+  const rem=bills.filter(b=>b.id!==id&&b.customer===custName);
+  if(rem.length) openHist(custName); else closeHist();
+}
+
+// ══════════════════════════════════════════
+//  EXPORT CSV
+// ══════════════════════════════════════════
+function exportCSV(){
+  const data=getFiltered();
+  if(!data.length){ showToast('No data to export',true); return; }
+  const rows=[['Date','Customer','Product','Price','Qty','Subtotal','Bill Total']];
+  [...data].sort((a,z)=>z.date.localeCompare(a.date)).forEach(b=>{
+    b.items.forEach((it,i)=>rows.push([b.date,b.customer,it.product,it.price,it.qty,it.subtotal,i===0?b.total:'']));
+  });
+  const csv=rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const a=Object.assign(document.createElement('a'),{
+    href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),
+    download:'gowtham-store-'+today()+'.csv'
+  });
+  a.click(); showToast('CSV exported ✓');
+}
+
+// ══════════════════════════════════════════
+//  PRINT
+// ══════════════════════════════════════════
+function doPrint(){
+  const data=getFiltered();
+  const fcust=(document.getElementById('fcust').value||'').trim();
+  const fdate=document.getElementById('fdate').value||'';
+  const now=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const rev=data.reduce((s,b)=>s+b.total,0);
+  const custs=new Set(data.map(b=>b.customer)).size;
+  let filterNote='All records';
+  if(fcust&&fdate) filterNote='Customer: '+fcust+' · Date: '+fmtDate(fdate);
+  else if(fcust) filterNote='Customer: '+fcust;
+  else if(fdate) filterNote='Date: '+fmtDate(fdate);
+  const rows=[...data].sort((a,z)=>z.date.localeCompare(a.date)).map(b=>{
+    const items=b.items.map(it=>'<span style="display:inline-block;background:#f3f4f6;border-radius:4px;padding:2px 7px;font-size:11px;margin:2px">'+it.product.split(' ')[0]+' x'+it.qty+' @Rs.'+it.price+'</span>').join(' ');
+    return '<tr><td style="padding:8px 10px;border-bottom:1px solid #eee;white-space:nowrap">'+fmtDate(b.date)+'</td>'
+      +'<td style="padding:8px 10px;border-bottom:1px solid #eee;font-weight:700">'+esc(b.customer)+'</td>'
+      +'<td style="padding:8px 10px;border-bottom:1px solid #eee">'+items+'</td>'
+      +'<td style="padding:8px 10px;border-bottom:1px solid #eee;font-weight:700;color:#f97316">Rs.'+b.total.toLocaleString('en-IN')+'</td></tr>';
+  }).join('');
+  const html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Gowtham Store</title>'
+    +'<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Arial,sans-serif;color:#111;padding:28px;font-size:13px;}</style></head><body>'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #f97316;padding-bottom:12px;margin-bottom:8px">'
+    +'<div style="font-size:22px;font-weight:800;color:#f97316">🥤 Gowtham Store — Sales Report</div>'
+    +'<div style="font-size:11px;color:#888">'+now+'</div></div>'
+    +'<div style="font-size:11px;color:#888;margin-bottom:14px">Filter: '+filterNote+'</div>'
+    +'<div style="display:flex;gap:32px;background:#fff8f0;border:1px solid #fde8cc;border-radius:8px;padding:12px 18px;margin-bottom:18px">'
+    +'<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#aaa;margin-bottom:3px">Revenue</div><div style="font-size:18px;font-weight:800;color:#f97316">Rs.'+rev.toLocaleString('en-IN')+'</div></div>'
+    +'<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#aaa;margin-bottom:3px">Bills</div><div style="font-size:18px;font-weight:800;color:#0ea5e9">'+data.length+'</div></div>'
+    +'<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#aaa;margin-bottom:3px">Customers</div><div style="font-size:18px;font-weight:800;color:#16a34a">'+custs+'</div></div>'
+    +'</div>'
+    +'<table style="width:100%;border-collapse:collapse">'
+    +'<thead><tr style="background:#f97316;color:#fff">'
+    +'<th style="padding:10px;text-align:left;font-size:11px;text-transform:uppercase">Date</th>'
+    +'<th style="padding:10px;text-align:left;font-size:11px;text-transform:uppercase">Customer</th>'
+    +'<th style="padding:10px;text-align:left;font-size:11px;text-transform:uppercase">Items</th>'
+    +'<th style="padding:10px;text-align:left;font-size:11px;text-transform:uppercase">Total</th>'
+    +'</tr></thead><tbody>'+rows+'</tbody></table>'
+    +(data.length===0?'<p style="text-align:center;color:#aaa;padding:30px">No records found</p>':'')
+    +'<div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:2px solid #f97316;font-size:14px;font-weight:800">'
+    +'Grand Total: <span style="color:#f97316;font-size:20px">Rs.'+rev.toLocaleString('en-IN')+'</span></div>'
+    +'<script>window.onload=function(){window.print();window.onafterprint=function(){window.close();};};<\/script>'
+    +'</body></html>';
+  const w=window.open('','_blank','width=900,height=700');
+  if(!w){ showToast('Allow popups to use Print',true); return; }
+  w.document.write(html); w.document.close();
+}
+
+// ══════════════════════════════════════════
+//  EXPOSE FUNCTIONS TO GLOBAL (module scope)
+// ══════════════════════════════════════════
+window.showTab=showTab; window.handleTopAdd=handleTopAdd;
+window.openBillModal=openBillModal; window.closeBillModal=closeBillModal;
+window.saveBill=saveBill; window.deleteBill=deleteBill;
+window.onBillCustChange=onBillCustChange; window.updateBillTotal=updateBillTotal;
+window.saveCustomer=saveCustomer; window.editCustomer=editCustomer;
+window.deleteCustomer=deleteCustomer; window.cancelCustEdit=cancelCustEdit;
+window.openMaps=openMaps; window.openHist=openHist; window.closeHist=closeHist;
+window.delFromHist=delFromHist; window.renderBilling=renderBilling;
+window.clearF=clearF; window.updateFilterChips=updateFilterChips;
+window.exportCSV=exportCSV; window.doPrint=doPrint;
+</script>
+
+</body>
+</html>
